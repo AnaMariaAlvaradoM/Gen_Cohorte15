@@ -15,9 +15,27 @@ function cursosEconomicos(listaCursos, precioMaximo) {
   return resultado;
 }
 
+function buscarCurso(listaCursos, nombreBuscado) {
+  for (let i = 0; i < listaCursos.length; i++) {
+    if (listaCursos[i].nombre === nombreBuscado) {
+      return listaCursos[i];
+    }
+  }
+  return undefined;
+}
+
+function describirCurso(curso) {
+  if (curso === undefined) {
+    return "Ese curso no existe en el catálogo.";
+  }
+  return `${curso.nombre} con ${curso.instructor}: ${curso.horas} horas por $${curso.precio}`;
+}
+
 const campana = cursosEconomicos(cursos, 130000);
 console.log(`Cursos para la campaña: ${campana.length}`);
 for (let i = 0; i < campana.length; i++) {
   console.log(`- ${campana[i].nombre} ($${campana[i].precio})`);
 }
-console.log(`El catálogo sigue con ${cursos.length} cursos`);
+
+console.log(describirCurso(buscarCurso(cursos, "Java Backend")));
+console.log(describirCurso(buscarCurso(cursos, "Python")));
